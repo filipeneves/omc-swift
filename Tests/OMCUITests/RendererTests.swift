@@ -51,7 +51,12 @@ final class RendererTests: XCTestCase {
         XCTAssertEqual(m.measure("", font: font), 0)
         XCTAssertGreaterThan(m.measure("Hello Hello", font: font), a * 1.8)
         let ja = FontSpec(family: nil, language: "ja", weight: 400, italic: false, size: 20, css: "400 20px sans-serif")
-        XCTAssertEqual(m.measure("本当", font: ja), 40, accuracy: 2)
+        // System CJK faces are close to, but not always exactly, 1 em per kanji (macOS measures
+        // about 0.92 em); what matters is that layout measures with the font it draws with.
+        let one = m.measure("本", font: ja)
+        XCTAssertGreaterThan(one, 20 * 0.85)
+        XCTAssertLessThan(one, 20 * 1.05)
+        XCTAssertEqual(m.measure("本当", font: ja), one + m.measure("当", font: ja), accuracy: 0.5)
     }
 
     func testRendersPageWithMaskAndText() throws {
