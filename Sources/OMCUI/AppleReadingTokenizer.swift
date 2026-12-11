@@ -24,7 +24,7 @@ public struct AppleReadingTokenizer: ReadingTokenizer, Sendable {
         let cf = text as CFString
         let length = CFStringGetLength(cf)
         guard length > 0 else { return [] }
-        let locale = CFLocaleCreate(kCFAllocatorDefault, "ja" as CFString)
+        let locale = Locale(identifier: "ja") as CFLocale
         guard let tokenizer = CFStringTokenizerCreate(kCFAllocatorDefault, cf, CFRange(location: 0, length: length),
                                                       kCFStringTokenizerUnitWord, locale) else {
             return [ReadingToken(surface: text, reading: nil)]
