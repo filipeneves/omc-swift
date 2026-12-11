@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  linux:
+    name: Linux (OMC)
+    runs-on: ubuntu-latest
+    container: swift:6.1
+    steps:
+      - uses: actions/checkout@v5
+      - run: swift build
+      - run: swift test
+
+  macos:
+    name: macOS and iOS (OMC, OMCUI)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v5
+      - run: swift --version
+      - run: swift build
+      - run: swift test
+      - name: Build for the iOS Simulator
+        run: xcodebuild -scheme OpenMangaChapter-Package -destination 'generic/platform=iOS Simulator' build
