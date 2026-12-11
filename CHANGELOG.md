@@ -7,7 +7,7 @@ All notable changes to this package are documented here. The format follows
 ## [1.0.0] - 2026-12-11
 
 First release, following Open Manga Chapter specification 1.0.0 and matching
-`@filipeneves/omc` 1.0.0.
+`@nelen/omc-js` 1.0.0.
 
 ### Added
 

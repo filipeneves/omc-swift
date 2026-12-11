@@ -3,7 +3,7 @@
 Read, validate, write, lay out and render **Open Manga Chapter** (`.omc`) files on iOS, iPadOS,
 macOS and visionOS. Follows specification 1.0.0. No dependencies.
 
-It is a port of the JavaScript library [`@filipeneves/omc`](https://github.com/filipeneves/omc-js)
+It is a port of the JavaScript library [`@nelen/omc-js`](https://github.com/filipeneves/omc-js)
 and behaves the same way: the same checks on open, the same warnings, the same text layout
 (to the bit, given the same measurer), language tracks, the learner view with furigana levels,
 translator notes, two-page spreads, E-Ink mode and reading-progress keys. An app built on it
